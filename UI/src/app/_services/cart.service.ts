@@ -1,19 +1,17 @@
-import {Injectable} from '@angular/core';
-import {Subject} from "rxjs";
-import {ToastService} from "./toast.service";
+import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
+import { ToastService } from './toast.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CartService {
-
   public storageSub = new Subject<string>();
 
-  constructor(private toastService: ToastService) {
-  }
+  constructor(private toastService: ToastService) {}
 
   getItems() {
-    return JSON.parse(<string>sessionStorage.getItem('cart'))
+    return JSON.parse(<string>sessionStorage.getItem('cart'));
   }
 
   addItem(item: any) {
@@ -25,15 +23,22 @@ export class CartService {
       let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
 
       if (item.name === 'Thor Hammer') {
-        let thorHammerInCart = itemsFromStorage.find((p: { name: string; }) => p.name === 'Thor Hammer');
+        let thorHammerInCart = itemsFromStorage.find(
+          (p: { name: string }) => p.name === 'Thor Hammer'
+        );
 
         if (thorHammerInCart) {
-          this.toastService.show('You can only have one Thor Hammer in the cart.', {classname: 'bg-danger text-light'})
+          this.toastService.show(
+            'You can only have one Thor Hammer in the cart.',
+            { classname: 'bg-danger text-light' }
+          );
           return;
         }
       }
 
-      let itemFound = itemsFromStorage.find((p: { id: any; }) => p.id == item.id);
+      let itemFound = itemsFromStorage.find(
+        (p: { id: any }) => p.id == item.id
+      );
 
       if (!itemFound) {
         itemsFromStorage.push(item);
@@ -46,29 +51,36 @@ export class CartService {
     this.storageSub.next('changed');
   }
 
-
   replaceQuantity(id: number, quantity: number) {
     let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
 
     let item = itemsFromStorage.find((item: { id: number }) => item.id === id);
 
     if (item && item.name === 'Thor Hammer' && quantity > 1) {
-      this.toastService.show('You can only have one Thor Hammer in the cart.', {classname: 'bg-danger text-light'})
+      this.toastService.show('You can only have one Thor Hammer in the cart.', {
+        classname: 'bg-danger text-light',
+      });
       return;
     }
 
-    itemsFromStorage = itemsFromStorage.map((item: { quantity: number; id: number; total: number; price: number }) => {
-      if (item.id === id) {
-        item.quantity = quantity;
+    itemsFromStorage = itemsFromStorage.map(
+      (item: {
+        quantity: number;
+        id: number;
+        total: number;
+        price: number;
+      }) => {
+        if (item.id === id) {
+          item.quantity = quantity;
+        }
+        item.total = item.quantity * item.price;
+        return item;
       }
-      item.total = item.quantity * item.price;
-      return item;
-    });
+    );
 
     sessionStorage.setItem('cart', JSON.stringify(itemsFromStorage));
     this.storageSub.next('changed');
   }
-
 
   updateQuantity(id: number, quantity: number) {
     let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
@@ -76,38 +88,52 @@ export class CartService {
     let item = itemsFromStorage.find((item: { id: number }) => item.id === id);
 
     if (item && item.name === 'Thor Hammer' && quantity > 1) {
-      this.toastService.show('You can only have one Thor Hammer in the cart.', {classname: 'bg-danger text-light'})
+      this.toastService.show('You can only have one Thor Hammer in the cart.', {
+        classname: 'bg-danger text-light',
+      });
       return;
     }
 
-    itemsFromStorage = itemsFromStorage.map((item: { quantity: number; id: number; total: number; price: number }) => {
-      if (item.id === id) {
-        item.quantity = quantity;
+    itemsFromStorage = itemsFromStorage.map(
+      (item: {
+        quantity: number;
+        id: number;
+        total: number;
+        price: number;
+      }) => {
+        if (item.id === id) {
+          item.quantity = quantity;
+        }
+        item.total = item.quantity * item.price;
+        return item;
       }
-      item.total = item.quantity * item.price;
-      return item;
-    });
+    );
 
     sessionStorage.setItem('cart', JSON.stringify(itemsFromStorage));
     this.storageSub.next('changed');
   }
 
-
   deleteItem(id: number) {
     let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
-    itemsFromStorage = itemsFromStorage.filter((item: { id: number; }) => item.id != id);
+    itemsFromStorage = itemsFromStorage.filter(
+      (item: { id: number }) => item.id != id
+    );
     sessionStorage.setItem('cart', JSON.stringify(itemsFromStorage));
     this.storageSub.next('changed');
   }
 
   isItemInCart(id: number) {
     let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
-    return (itemsFromStorage) ? itemsFromStorage.find((p: { id: number; }) => p.id == id) : false;
+    return itemsFromStorage
+      ? itemsFromStorage.find((p: { id: number }) => p.id == id)
+      : false;
   }
 
   getQuantityFromItemInCart(id: number) {
     let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
-    return (itemsFromStorage) ? itemsFromStorage.find((p: { id: number; }) => p.id == id)?.quantity : 1;
+    return itemsFromStorage
+      ? itemsFromStorage.find((p: { id: number }) => p.id == id)?.quantity
+      : 1;
   }
 
   emptyCart() {

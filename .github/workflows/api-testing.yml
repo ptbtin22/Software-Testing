@@ -1,0 +1,54 @@
+name: API Testing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  run-api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      - name: Create reports directory
+        run: mkdir -p newman
+
+      - name: Run FavoriteAPI Collection
+        run: |
+          newman run tests/FavoriteAPI.postman_collection.json \
+            --reporters cli,json,html \
+            --reporter-json-export newman/favorite-report.json \
+            --reporter-html-export newman/favorite-report.html
+
+      - name: Run InvoiceAPI Collection
+        run: |
+          newman run tests/InvoiceAPI.postman_collection.json \
+            --reporters cli,json,html \
+            --reporter-json-export newman/invoice-report.json \
+            --reporter-html-export newman/invoice-report.html
+
+      - name: Run ProductSearchAPI Collection
+        run: |
+          newman run tests/ProductSearchAPI.postman_collection.json \
+            --reporters cli,json,html \
+            --reporter-json-export newman/productsearch-report.json \
+            --reporter-html-export newman/productsearch-report.html
+
+      - name: Upload Newman Reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: api-test-reports
+          path: newman/
