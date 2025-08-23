@@ -1074,9 +1074,6 @@
         {
           "listen": "prerequest",
           "script": {
-            "exec": [
-              "// pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-            ],
             "type": "text/javascript",
             "packages": {}
           }
