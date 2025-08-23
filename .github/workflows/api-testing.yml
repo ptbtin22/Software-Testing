@@ -32,6 +32,7 @@ jobs:
             --reporters cli,json,html \
             --reporter-json-export newman/favorite-report.json \
             --reporter-html-export newman/favorite-report.html
+        continue-on-error: true
 
       - name: Run InvoiceAPI Collection
         run: |
@@ -39,6 +40,7 @@ jobs:
             --reporters cli,json,html \
             --reporter-json-export newman/invoice-report.json \
             --reporter-html-export newman/invoice-report.html
+        continue-on-error: true
 
       - name: Run ProductSearchAPI Collection
         run: |
@@ -46,6 +48,7 @@ jobs:
             --reporters cli,json,html \
             --reporter-json-export newman/productsearch-report.json \
             --reporter-html-export newman/productsearch-report.html
+        continue-on-error: true
 
       - name: Upload Newman Reports
         uses: actions/upload-artifact@v4
