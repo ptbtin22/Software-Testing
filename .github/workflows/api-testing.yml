@@ -48,7 +48,7 @@ jobs:
             --reporter-html-export newman/productsearch-report.html
 
       - name: Upload Newman Reports
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: api-test-reports
           path: newman/
