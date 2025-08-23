@@ -1,1158 +1,980 @@
 {
-	"info": {
-		"_postman_id": "a71d6a00-825d-4371-bf48-45ee86462e4b",
-		"name": "Product Search API – Final Full Suite",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "40041206"
-	},
-	"item": [
-		{
-			"name": "Search 'pliers'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=pliers",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "pliers"
-						}
-					]
-				},
-				"description": "Search for 'pliers' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search 'hammer'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=hammer",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "hammer"
-						}
-					]
-				},
-				"description": "Search for 'hammer' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search 'screwdriver'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=screwdriver",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "screwdriver"
-						}
-					]
-				},
-				"description": "Search for 'screwdriver' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search 'drill'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=drill",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "drill"
-						}
-					]
-				},
-				"description": "Search for 'drill' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search 'saw'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=saw",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "saw"
-						}
-					]
-				},
-				"description": "Search for 'saw' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search 'cordless'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=cordless",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "cordless"
-						}
-					]
-				},
-				"description": "Search for 'cordless' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search 'nonexistent'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=nonexistent",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "nonexistent"
-						}
-					]
-				},
-				"description": "Search for 'nonexistent' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search ''",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": ""
-						}
-					]
-				},
-				"description": "Search for '' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search '@#$'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=@%23$",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "@#$"
-						}
-					]
-				},
-				"description": "Search for '@#$' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search '' OR 1=1; --'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=' OR 1=1; --",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "' OR 1=1; --"
-						}
-					]
-				},
-				"description": "Search for '' OR 1=1; --' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Search 'aaaaaaaaaaaaaaaaaaaa...'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-						}
-					]
-				},
-				"description": "Search for 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' keyword."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 3",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=3",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "3"
-						}
-					]
-				},
-				"description": "Filter products by category ID 3."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 4",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=4",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "4"
-						}
-					]
-				},
-				"description": "Filter products by category ID 4."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 5",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=5",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "5"
-						}
-					]
-				},
-				"description": "Filter products by category ID 5."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 6",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=6",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "6"
-						}
-					]
-				},
-				"description": "Filter products by category ID 6."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 7",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=7",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "7"
-						}
-					]
-				},
-				"description": "Filter products by category ID 7."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 9",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=9",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "9"
-						}
-					]
-				},
-				"description": "Filter products by category ID 9."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 10",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=10",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "10"
-						}
-					]
-				},
-				"description": "Filter products by category ID 10."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category ID 11",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=11",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "11"
-						}
-					]
-				},
-				"description": "Filter products by category ID 11."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by brand ID 1",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_brand=1",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_brand",
-							"value": "1"
-						}
-					]
-				},
-				"description": "Filter products by brand ID 1."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by brand ID 2",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_brand=2",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_brand",
-							"value": "2"
-						}
-					]
-				},
-				"description": "Filter products by brand ID 2."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category slug 'hand-tools'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category_slug=hand-tools",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category_slug",
-							"value": "hand-tools"
-						}
-					]
-				},
-				"description": "Filter products by category slug 'hand-tools'."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category slug 'power-tools'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category_slug=power-tools",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category_slug",
-							"value": "power-tools"
-						}
-					]
-				},
-				"description": "Filter products by category slug 'power-tools'."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category slug 'hammer'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category_slug=hammer",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category_slug",
-							"value": "hammer"
-						}
-					]
-				},
-				"description": "Filter products by category slug 'hammer'."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by category slug 'screwdriver'",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category_slug=screwdriver",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category_slug",
-							"value": "screwdriver"
-						}
-					]
-				},
-				"description": "Filter products by category slug 'screwdriver'."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by rental = 0",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?is_rental=0",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "is_rental",
-							"value": "0"
-						}
-					]
-				},
-				"description": "Filter products where is_rental = 0."
-			},
-			"response": []
-		},
-		{
-			"name": "Filter by rental = 1",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?is_rental=1",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "is_rental",
-							"value": "1"
-						}
-					]
-				},
-				"description": "Filter products where is_rental = 1."
-			},
-			"response": []
-		},
-		{
-			"name": "Combined filter: q + by_category + by_brand + is_rental",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=hammer&by_category=3&by_brand=1&is_rental=0",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "hammer"
-						},
-						{
-							"key": "by_category",
-							"value": "3"
-						},
-						{
-							"key": "by_brand",
-							"value": "1"
-						},
-						{
-							"key": "is_rental",
-							"value": "0"
-						}
-					]
-				},
-				"description": "Combination of all supported filters."
-			},
-			"response": []
-		},
-		{
-			"name": "Search numeric keyword",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=12345",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "12345"
-						}
-					]
-				},
-				"description": "Search with numeric keyword"
-			},
-			"response": []
-		},
-		{
-			"name": "Search mixed-case keyword",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=HamMer",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "HamMer"
-						}
-					]
-				},
-				"description": "Search with mixed case input"
-			},
-			"response": []
-		},
-		{
-			"name": "Search with leading/trailing whitespace",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=  hammer  ",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "  hammer  "
-						}
-					]
-				},
-				"description": "Search with whitespace"
-			},
-			"response": []
-		},
-		{
-			"name": "Search with HTML tags",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=<script>alert(1)</script>",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "<script>alert(1)</script>"
-						}
-					]
-				},
-				"description": "HTML/script injection attempt"
-			},
-			"response": []
-		},
-		{
-			"name": "Search with emoji",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=🔧",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "🔧"
-						}
-					]
-				},
-				"description": "Search with emoji character"
-			},
-			"response": []
-		},
-		{
-			"name": "Search with Vietnamese characters",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?q=búa",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "q",
-							"value": "búa"
-						}
-					]
-				},
-				"description": "Search with non-latin characters"
-			},
-			"response": []
-		},
-		{
-			"name": "Category + rental only",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=3&is_rental=1",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "3"
-						},
-						{
-							"key": "is_rental",
-							"value": "1"
-						}
-					]
-				},
-				"description": "Filter by category and rental"
-			},
-			"response": []
-		},
-		{
-			"name": "Brand + rental only",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_brand=2&is_rental=1",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_brand",
-							"value": "2"
-						},
-						{
-							"key": "is_rental",
-							"value": "1"
-						}
-					]
-				},
-				"description": "Filter by brand and rental"
-			},
-			"response": []
-		},
-		{
-			"name": "Slug + keyword",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category_slug=hand-tools&q=pliers",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category_slug",
-							"value": "hand-tools"
-						},
-						{
-							"key": "q",
-							"value": "pliers"
-						}
-					]
-				},
-				"description": "Search with slug and keyword"
-			},
-			"response": []
-		},
-		{
-			"name": "Empty category filter",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": ""
-						}
-					]
-				},
-				"description": "Empty string in category filter"
-			},
-			"response": []
-		},
-		{
-			"name": "Non-existent category ID",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=999",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "999"
-						}
-					]
-				},
-				"description": "Invalid category ID"
-			},
-			"response": []
-		},
-		{
-			"name": "Non-existent brand ID",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_brand=999",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_brand",
-							"value": "999"
-						}
-					]
-				},
-				"description": "Invalid brand ID"
-			},
-			"response": []
-		},
-		{
-			"name": "Non-existent category slug",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category_slug=not-a-slug",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category_slug",
-							"value": "not-a-slug"
-						}
-					]
-				},
-				"description": "Invalid category slug"
-			},
-			"response": []
-		},
-		{
-			"name": "Invalid is_rental",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?is_rental=abc",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "is_rental",
-							"value": "abc"
-						}
-					]
-				},
-				"description": "is_rental as string"
-			},
-			"response": []
-		},
-		{
-			"name": "Multiple category filter",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_category=3,4,5",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_category",
-							"value": "3,4,5"
-						}
-					]
-				},
-				"description": "Comma-separated category IDs"
-			},
-			"response": []
-		},
-		{
-			"name": "Multiple brand filter",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8000/products?by_brand=1,2",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"products"
-					],
-					"query": [
-						{
-							"key": "by_brand",
-							"value": "1,2"
-						}
-					]
-				},
-				"description": "Comma-separated brand IDs"
-			},
-			"response": []
-		}
-	],
-	"event": [
-		{
-			"listen": "prerequest",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"exec": [
-					""
-				]
-			}
-		},
-		{
-			"listen": "test",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"exec": [
-					"pm.test(\"Status code is 200\", function () {",
-					"    pm.response.to.have.status(200);",
-					"});"
-				]
-			}
-		}
-	]
+  "info": {
+    "_postman_id": "a71d6a00-825d-4371-bf48-45ee86462e4b",
+    "name": "Product Search API – Final Full Suite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40041206"
+  },
+  "item": [
+    {
+      "name": "Search 'pliers'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=pliers",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "pliers"
+            }
+          ]
+        },
+        "description": "Search for 'pliers' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search 'hammer'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=hammer",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "hammer"
+            }
+          ]
+        },
+        "description": "Search for 'hammer' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search 'screwdriver'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=screwdriver",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "screwdriver"
+            }
+          ]
+        },
+        "description": "Search for 'screwdriver' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search 'drill'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=drill",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "drill"
+            }
+          ]
+        },
+        "description": "Search for 'drill' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search 'saw'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=saw",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "saw"
+            }
+          ]
+        },
+        "description": "Search for 'saw' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search 'cordless'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=cordless",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "cordless"
+            }
+          ]
+        },
+        "description": "Search for 'cordless' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search 'nonexistent'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=nonexistent",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "nonexistent"
+            }
+          ]
+        },
+        "description": "Search for 'nonexistent' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search ''",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": ""
+            }
+          ]
+        },
+        "description": "Search for '' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search '@#$'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=@%23$",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "@#$"
+            }
+          ]
+        },
+        "description": "Search for '@#$' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search '' OR 1=1; --'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=' OR 1=1; --",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "' OR 1=1; --"
+            }
+          ]
+        },
+        "description": "Search for '' OR 1=1; --' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Search 'aaaaaaaaaaaaaaaaaaaa...'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        "description": "Search for 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' keyword."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=3",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "3"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 3."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=4",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "4"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 4."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=5",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 5."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 6",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=6",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "6"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 6."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 7",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=7",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "7"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 7."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 9",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=9",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "9"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 9."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 10",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=10",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 10."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category ID 11",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=11",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "11"
+            }
+          ]
+        },
+        "description": "Filter products by category ID 11."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by brand ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_brand=1",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_brand",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Filter products by brand ID 1."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by brand ID 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_brand=2",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_brand",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "Filter products by brand ID 2."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category slug 'hand-tools'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category_slug=hand-tools",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category_slug",
+              "value": "hand-tools"
+            }
+          ]
+        },
+        "description": "Filter products by category slug 'hand-tools'."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category slug 'power-tools'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category_slug=power-tools",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category_slug",
+              "value": "power-tools"
+            }
+          ]
+        },
+        "description": "Filter products by category slug 'power-tools'."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category slug 'hammer'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category_slug=hammer",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category_slug",
+              "value": "hammer"
+            }
+          ]
+        },
+        "description": "Filter products by category slug 'hammer'."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by category slug 'screwdriver'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category_slug=screwdriver",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category_slug",
+              "value": "screwdriver"
+            }
+          ]
+        },
+        "description": "Filter products by category slug 'screwdriver'."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by rental = 0",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?is_rental=0",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "is_rental",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "Filter products where is_rental = 0."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by rental = 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?is_rental=1",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "is_rental",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Filter products where is_rental = 1."
+      },
+      "response": []
+    },
+    {
+      "name": "Combined filter: q + by_category + by_brand + is_rental",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=hammer&by_category=3&by_brand=1&is_rental=0",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "hammer"
+            },
+            {
+              "key": "by_category",
+              "value": "3"
+            },
+            {
+              "key": "by_brand",
+              "value": "1"
+            },
+            {
+              "key": "is_rental",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "Combination of all supported filters."
+      },
+      "response": []
+    },
+    {
+      "name": "Search numeric keyword",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=12345",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "12345"
+            }
+          ]
+        },
+        "description": "Search with numeric keyword"
+      },
+      "response": []
+    },
+    {
+      "name": "Search mixed-case keyword",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=HamMer",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "HamMer"
+            }
+          ]
+        },
+        "description": "Search with mixed case input"
+      },
+      "response": []
+    },
+    {
+      "name": "Search with leading/trailing whitespace",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=  hammer  ",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "  hammer  "
+            }
+          ]
+        },
+        "description": "Search with whitespace"
+      },
+      "response": []
+    },
+    {
+      "name": "Search with HTML tags",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=<script>alert(1)</script>",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "<script>alert(1)</script>"
+            }
+          ]
+        },
+        "description": "HTML/script injection attempt"
+      },
+      "response": []
+    },
+    {
+      "name": "Search with emoji",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=🔧",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "🔧"
+            }
+          ]
+        },
+        "description": "Search with emoji character"
+      },
+      "response": []
+    },
+    {
+      "name": "Search with Vietnamese characters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?q=búa",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "búa"
+            }
+          ]
+        },
+        "description": "Search with non-latin characters"
+      },
+      "response": []
+    },
+    {
+      "name": "Category + rental only",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=3&is_rental=1",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "3"
+            },
+            {
+              "key": "is_rental",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Filter by category and rental"
+      },
+      "response": []
+    },
+    {
+      "name": "Brand + rental only",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_brand=2&is_rental=1",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_brand",
+              "value": "2"
+            },
+            {
+              "key": "is_rental",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Filter by brand and rental"
+      },
+      "response": []
+    },
+    {
+      "name": "Slug + keyword",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category_slug=hand-tools&q=pliers",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category_slug",
+              "value": "hand-tools"
+            },
+            {
+              "key": "q",
+              "value": "pliers"
+            }
+          ]
+        },
+        "description": "Search with slug and keyword"
+      },
+      "response": []
+    },
+    {
+      "name": "Empty category filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": ""
+            }
+          ]
+        },
+        "description": "Empty string in category filter"
+      },
+      "response": []
+    },
+    {
+      "name": "Non-existent category ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=999",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "999"
+            }
+          ]
+        },
+        "description": "Invalid category ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Non-existent brand ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_brand=999",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_brand",
+              "value": "999"
+            }
+          ]
+        },
+        "description": "Invalid brand ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Non-existent category slug",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category_slug=not-a-slug",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category_slug",
+              "value": "not-a-slug"
+            }
+          ]
+        },
+        "description": "Invalid category slug"
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid is_rental",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?is_rental=abc",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "is_rental",
+              "value": "abc"
+            }
+          ]
+        },
+        "description": "is_rental as string"
+      },
+      "response": []
+    },
+    {
+      "name": "Multiple category filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_category=3,4,5",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_category",
+              "value": "3,4,5"
+            }
+          ]
+        },
+        "description": "Comma-separated category IDs"
+      },
+      "response": []
+    },
+    {
+      "name": "Multiple brand filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/products?by_brand=1,2",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "protocol": "https",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "by_brand",
+              "value": "1,2"
+            }
+          ]
+        },
+        "description": "Comma-separated brand IDs"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "pm.test(\"Status code is 200\", function () {",
+          "    pm.response.to.have.status(200);",
+          "});"
+        ]
+      }
+    }
+  ]
 }
