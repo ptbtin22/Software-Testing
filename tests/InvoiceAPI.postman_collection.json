@@ -1,1707 +1,1612 @@
 {
-	"info": {
-		"_postman_id": "36916ce6-554c-4f2f-baf8-94fa6b98cce9",
-		"name": "Invoice API – Create Invoices",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "40041206"
-	},
-	"item": [
-		{
-			"name": "Login as Admin",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"let res = pm.response.json();",
-							"pm.environment.set(\"access_token\", res.token || res.access_token || res.data.token);"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"email\": \"admin@practicesoftwaretesting.com\", \"password\": \"welcome01\"}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/users/login",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"users",
-						"login"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 2",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 11}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 11}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 2"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 3",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 12}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 12}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 3"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 4",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 13}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 13}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 4"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 5",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 14}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 14}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 5"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 1",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 15}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 15}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 1"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 2",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 16}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 16}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 2"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 3",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 17}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 17}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 3"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 4",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 18}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 18}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 4"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 5",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 19}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 19}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 5"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 1",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 20}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 20}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 1"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 2",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 21}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 21}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 2"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 3",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 22}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 22}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 3"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 4",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 23}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 23}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 4"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 5",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 24}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 24}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 5"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 1",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 25}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 25}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 1"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 2",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 26}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 26}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 2"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 3",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 27}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 27}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 3"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 4",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 28}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 28}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 4"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 5",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 29}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 29}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 5"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – valid product 1",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 30}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 30}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invoice with product ID 1"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – More than 1 Thor Hammer",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 400 Bad Request\", function () {",
-							"    pm.response.to.have.status(400);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 9, \"quantity\": 2, \"unit_price\": 20}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 40}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "More than 1 Thor Hammer"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Empty invoice_items",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
-							"    pm.response.to.have.status(422);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Empty invoice_items"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Missing invoice_items",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
-							"    pm.response.to.have.status(422);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Missing invoice_items"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Negative quantity",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
-							"    pm.response.to.have.status(422);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": -1, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": -10}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Negative quantity"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Zero quantity",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
-							"    pm.response.to.have.status(422);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 0, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Zero quantity"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Negative unit_price",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
-							"    pm.response.to.have.status(422);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": -5}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": -5}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Negative unit_price"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – product_id as string",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
-							"    pm.response.to.have.status(422);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": \"abc\", \"quantity\": 1, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 10}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "product_id as string"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Invalid product_id",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 404 Not Found\", function () {",
-							"    pm.response.to.have.status(404);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 9999, \"quantity\": 1, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 10}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invalid product_id"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Unauthorized request",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"// pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 401 Unauthorized\", function () {",
-							"    pm.response.to.have.status(401);",
-							"});"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 10}]}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Unauthorized request"
-			},
-			"response": []
-		},
-		{
-			"name": "Create invoice – Invalid JSON structure",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
-							"    pm.response.to.have.status(422);",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\"items\": [{\"product_id\": 1, \"quantity\": 1}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8000/invoices",
-					"host": [
-						"localhost"
-					],
-					"port": "8000",
-					"path": [
-						"invoices"
-					]
-				},
-				"description": "Invalid JSON structure"
-			},
-			"response": []
-		}
-	]
+  "info": {
+    "_postman_id": "36916ce6-554c-4f2f-baf8-94fa6b98cce9",
+    "name": "Invoice API – Create Invoices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40041206"
+  },
+  "item": [
+    {
+      "name": "Login as Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let res = pm.response.json();",
+              "pm.environment.set(\"access_token\", res.token || res.access_token || res.data.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@practicesoftwaretesting.com\", \"password\": \"welcome01\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/users/login",
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["users", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 2",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 11}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 11}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 2"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 3",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 12}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 12}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 3"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 4",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 13}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 13}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 4"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 5",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 14}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 14}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 5"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 15}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 15}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 1"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 2",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 16}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 16}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 2"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 3",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 17}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 17}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 3"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 4",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 18}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 18}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 4"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 5",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 19}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 19}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 5"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 20}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 20}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 1"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 2",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 21}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 21}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 2"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 3",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 22}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 22}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 3"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 4",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 23}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 23}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 4"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 5",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 24}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 24}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 5"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 25}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 25}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 1"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 2",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": 26}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 26}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 2"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 3",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 3, \"quantity\": 1, \"unit_price\": 27}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 27}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 3"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 4",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 4, \"quantity\": 1, \"unit_price\": 28}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 28}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 4"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 5",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 5, \"quantity\": 1, \"unit_price\": 29}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 29}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 5"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – valid product 1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 30}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 30}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invoice with product ID 1"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – More than 1 Thor Hammer",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400 Bad Request\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 9, \"quantity\": 2, \"unit_price\": 20}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 40}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "More than 1 Thor Hammer"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Empty invoice_items",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Empty invoice_items"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Missing invoice_items",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Missing invoice_items"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Negative quantity",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": -1, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": -10}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Negative quantity"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Zero quantity",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 0, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Zero quantity"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Negative unit_price",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 2, \"quantity\": 1, \"unit_price\": -5}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": -5}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Negative unit_price"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – product_id as string",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": \"abc\", \"quantity\": 1, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 10}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "product_id as string"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Invalid product_id",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404 Not Found\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 9999, \"quantity\": 1, \"unit_price\": 10}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 10}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invalid product_id"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Unauthorized request",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 401 Unauthorized\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"invoice_items\": [{\"product_id\": 1, \"quantity\": 1, \"unit_price\": 10}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Unauthorized request"
+      },
+      "response": []
+    },
+    {
+      "name": "Create invoice – Invalid JSON structure",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.request.headers.add({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('access_token') });"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"items\": [{\"product_id\": 1, \"quantity\": 1}], \"user_id\": 1, \"billing_address\": \"123 Test Street\", \"billing_city\": \"Utrecht\", \"billing_country\": \"The Netherlands\", \"total\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api-with-bugs.practicesoftwaretesting.com/invoices",
+
+          "protocol": "https",
+          "host": ["api-with-bugs", "practicesoftwaretesting", "com"],
+          "path": ["invoices"]
+        },
+        "description": "Invalid JSON structure"
+      },
+      "response": []
+    }
+  ]
 }
